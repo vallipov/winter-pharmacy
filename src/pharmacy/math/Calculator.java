@@ -1,10 +1,10 @@
-package pharmacy;
+package pharmacy.math;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-public final class MathBox {
-	private MathBox() {}
+public final class Calculator {
+	private Calculator() {}
 
 	public static String result(String first, String operation, String second) {
 		BigDecimal a = number(first);

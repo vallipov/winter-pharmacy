@@ -1,5 +1,7 @@
 package pharmacy;
 
+import pharmacy.math.Calculator;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -32,7 +34,7 @@ public class PharmacyApp extends JPanel {
 
 	private void recalculate() {
 		try {
-			answer.setText("Результат: " + MathBox.result(first.getText(),
+			answer.setText("Результат: " + Calculator.result(first.getText(),
 					(String) operation.getSelectedItem(), second.getText()));
 		} catch (NumberFormatException e) {
 			answer.setText("Введите число в каждое поле");
