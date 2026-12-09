@@ -1,0 +1,28 @@
+name: Publish source history
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore project and push source history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          unzip -p WinterPharmacy.zip WinterPharmacy.bundle > /tmp/WinterPharmacy.bundle
+          git clone /tmp/WinterPharmacy.bundle /tmp/winter-source
+          cd /tmp/winter-source
+          git remote remove origin
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          git fetch origin main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --allow-unrelated-histories origin/main -m "Publish source history from practice project"
+          git push origin HEAD:main
+          git log --oneline -8
+          git ls-tree -r --name-only HEAD src
